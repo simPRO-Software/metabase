@@ -48,4 +48,27 @@ describe("scenarios > question > custom column > typing suggestion", () => {
 
     cy.contains("lower(");
   });
+
+  it("should keep the highlighted suggestion visible when moving with the arrow keys", () => {
+    enterCustomColumnDetails({ formula: "c" });
+
+    cy.findByTestId("expression-suggestions-list")
+      .find("li")
+      .then($items => {
+        const last = $items.length - 1;
+        cy.get("@formula").type("{downarrow}".repeat(last));
+
+        cy.findByTestId("expression-suggestions-list")
+          .find("li")
+          .eq(last)
+          .then($item => {
+            const popover = $item
+              .closest(".tippy-box")[0]
+              .getBoundingClientRect();
+            const item = $item[0].getBoundingClientRect();
+            expect(item.top).to.be.at.least(popover.top);
+            expect(item.bottom).to.be.at.most(popover.bottom);
+          });
+      });
+  });
 });

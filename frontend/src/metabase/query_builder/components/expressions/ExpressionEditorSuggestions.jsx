@@ -5,7 +5,6 @@ import cx from "classnames";
 import { color } from "metabase/lib/colors";
 import Icon from "metabase/components/Icon";
 
-import { isObscured } from "metabase/lib/dom";
 import {
   ExpressionListItem,
   ExpressionList,
@@ -62,7 +61,7 @@ export default class ExpressionEditorSuggestions extends React.Component {
     if (
       (prevProps && prevProps.highlightedIndex) !== this.props.highlightedIndex
     ) {
-      if (this._selectedRow && isObscured(this._selectedRow)) {
+      if (this._selectedRow) {
         this._selectedRow.scrollIntoView({ block: "nearest" });
       }
     }
