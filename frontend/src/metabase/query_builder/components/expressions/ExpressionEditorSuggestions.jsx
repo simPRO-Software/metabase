@@ -68,6 +68,18 @@ export default class ExpressionEditorSuggestions extends React.Component {
     }
   }
 
+  setSelectedRow = element => {
+    this._selectedRow = element;
+  };
+
+  // The popover, not the list, is the scroll container, so a press on its
+  // scrollbar would otherwise blur the editor and close the suggestions.
+  handlePopoverShow = instance => {
+    instance.popper.addEventListener("mousedown", event =>
+      event.preventDefault(),
+    );
+  };
+
   // when a given suggestion is clicked
   onSuggestionMouseDown(event, index) {
     event.preventDefault();
@@ -89,6 +101,7 @@ export default class ExpressionEditorSuggestions extends React.Component {
         sizeToFit
         visible
         reference={target}
+        onShow={this.handlePopoverShow}
         content={
           <ExpressionList
             data-testid="expression-suggestions-list"
@@ -102,6 +115,7 @@ export default class ExpressionEditorSuggestions extends React.Component {
               const key = `$suggstion-${i}`;
               const listItem = (
                 <ExpressionListItem
+                  ref={isHighlighted ? this.setSelectedRow : undefined}
                   onMouseDownCapture={e => this.onSuggestionMouseDown(e, i)}
                   isHighlighted={isHighlighted}
                   className="hover-parent hover--inherit"
