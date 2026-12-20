@@ -70,7 +70,7 @@
                           old-database-type
                           new-database-type))
            {:database_type new-database-type})
-         ;; Ported from upstream metabase#37110 (v0.49): a column whose type changed (for example a BI table
+         ;; Ported from upstream Metabase (v0.49): a column whose type changed (for example a BI table
          ;; re-created with `double precision` in place of `text`) must take the new type as its effective type,
          ;; and be re-fingerprinted and re-classified. Otherwise the UI keeps the old type.
          (when new-base-type?
@@ -86,7 +86,7 @@
             :fingerprint         nil
             ;; semantic type needs to be set to nil so that the fingerprinter can re-infer it during analysis
             :semantic_type       nil})
-         ;; Ported from upstream metabase#72591: heal a field whose base type already changed in an earlier sync
+         ;; Ported from upstream Metabase: heal a field whose base type already changed in an earlier sync
          ;; but whose effective type was left behind, with no coercion to explain the difference.
          (when (and (not new-base-type?)
                     (nil? old-coercion-strategy)

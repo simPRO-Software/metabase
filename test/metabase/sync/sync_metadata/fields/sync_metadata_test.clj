@@ -99,7 +99,7 @@
              :database-required false})))))
 
 (deftest base-type-changed-test
-  (testing (str "BI-52 (upstream metabase#37110): when the base type changes, the effective type follows it, the "
+  (testing (str "when the base type changes, the effective type follows it, the "
                 "coercion is cleared, and the field is re-fingerprinted and re-classified")
     (is (= [["Field" 1 {:database_type       "float8"
                         :base_type           :type/Float
@@ -124,7 +124,7 @@
              :database-required false})))))
 
 (deftest effective-type-drift-heal-test
-  (testing (str "BI-52 (upstream metabase#72591): a field whose base type changed in an earlier sync but whose "
+  (testing (str "a field whose base type changed in an earlier sync but whose "
                 "effective type was left behind, with no coercion, gets the base type as its effective type")
     (is (= [["Field" 1 {:effective_type :type/Float}]]
            (updates-that-will-be-performed
