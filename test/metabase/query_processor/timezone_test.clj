@@ -6,7 +6,7 @@
             [metabase.test :as mt]))
 
 (deftest database-local-report-timezone-test
-  (testing "A Database-local `report-timezone` (the build's timezone) wins over the site-wide value (BI-91)"
+  (testing "A Database-local `report-timezone` (the build's timezone) wins over the site-wide value"
     (mt/with-temporary-setting-values [report-timezone "Australia/Brisbane"]
       (testing "without a Database-local value the site-wide value is used"
         (is (= "Australia/Brisbane"
