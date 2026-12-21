@@ -5,7 +5,6 @@ import cx from "classnames";
 import { color } from "metabase/lib/colors";
 import Icon from "metabase/components/Icon";
 
-import { isObscured } from "metabase/lib/dom";
 import {
   ExpressionListItem,
   ExpressionList,
@@ -62,11 +61,23 @@ export default class ExpressionEditorSuggestions extends React.Component {
     if (
       (prevProps && prevProps.highlightedIndex) !== this.props.highlightedIndex
     ) {
-      if (this._selectedRow && isObscured(this._selectedRow)) {
+      if (this._selectedRow) {
         this._selectedRow.scrollIntoView({ block: "nearest" });
       }
     }
   }
+
+  setSelectedRow = element => {
+    this._selectedRow = element;
+  };
+
+  // The popover, not the list, is the scroll container, so a press on its
+  // scrollbar would otherwise blur the editor and close the suggestions.
+  handlePopoverShow = instance => {
+    instance.popper.addEventListener("mousedown", event =>
+      event.preventDefault(),
+    );
+  };
 
   // when a given suggestion is clicked
   onSuggestionMouseDown(event, index) {
@@ -89,6 +100,7 @@ export default class ExpressionEditorSuggestions extends React.Component {
         sizeToFit
         visible
         reference={target}
+        onShow={this.handlePopoverShow}
         content={
           <ExpressionList
             data-testid="expression-suggestions-list"
@@ -102,6 +114,7 @@ export default class ExpressionEditorSuggestions extends React.Component {
               const key = `$suggstion-${i}`;
               const listItem = (
                 <ExpressionListItem
+                  ref={isHighlighted ? this.setSelectedRow : undefined}
                   onMouseDownCapture={e => this.onSuggestionMouseDown(e, i)}
                   isHighlighted={isHighlighted}
                   className="hover-parent hover--inherit"
